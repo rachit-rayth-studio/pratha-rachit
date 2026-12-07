@@ -675,7 +675,7 @@ addEventListener('keydown',e=>{if(!document.body.classList.contains('open'))retu
 })();
 $('#snd').onclick=e=>{e.stopPropagation();mu.muted=!mu.muted;$('#wv').style.opacity=mu.muted?0:1};
 let opened=false;
-function openInv(){if(opened||!window.SIDE)return;opened=true;mu.volume=0;mu.play().catch(()=>{});let v=0;const f=setInterval(()=>{v=Math.min(.75,v+.03);mu.volume=v;if(v>=.75)clearInterval(f)},120);
+function openInv(){if(opened||!window.SIDE)return;opened=true;mu.volume=0;mu.play().catch(()=>{});let v=0;const f=setInterval(()=>{v=Math.min(.375,v+.015);mu.volume=v;if(v>=.375)clearInterval(f)},120);
  $('#gate').classList.add('out');st.classList.add('open');document.body.classList.add('open');$('#snd').style.display='flex';sc.scrollTop=0;setTimeout(()=>{pg[0].classList.add('on');setCur(0);window._paintScratch&&window._paintScratch()},4300)}
 $('#open').onclick=openInv;$('#gate').addEventListener('click',openInv);
 addEventListener('keydown',e=>{if(!opened&&['ArrowDown','PageDown',' ','Enter'].includes(e.key))openInv()});
