@@ -662,15 +662,28 @@ html[lang=gu] .names{font-size:8cqw;line-height:1.4}
   <div class="sm it">invites you to celebrate with them</div>
   <div class="scroll-cue" id="open"><span>Tap to open</span><small>sound on</small></div></div></div><label for="go" class="tapopen" aria-label="Open the invitation"></label>
  </div>
-<div aria-hidden="true" style="position:fixed;left:0;top:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden"><div id="yt"></div></div>
+<style>
+/* 17 Dec: one hidden YouTube player under each language button, exactly as wide as it (players must not overlap or YouTube ignores the tap); a tap there is a tap on the player, which phones allow to start sound */
+.ytw{position:fixed;left:-400px;top:0;width:200px;height:200px;z-index:40;opacity:.01;display:none;-webkit-tap-highlight-color:transparent}
+.ytw>div,.ytw iframe{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;max-width:none!important;border:0}
+.ytw.live{pointer-events:none}
+</style>
 <script>
-/* background music: Mangalyam (Saathiya, official YRF upload) via YouTube (embed only), same tap-to-open fade-in as before */
-window.MU=(function(){const ID='I1pTqx8u9PY';let p=null,ready=false,want=false,vol=0,muted=false;
-function apply(){p.setVolume(Math.round(vol*100));muted?p.mute():p.unMute()}
-const o={play(){want=true;if(ready){apply();p.playVideo()}return Promise.resolve()},
-get volume(){return vol},set volume(v){vol=v;if(ready)p.setVolume(Math.round(v*100))},
-get muted(){return muted},set muted(m){muted=m;if(!ready)return;m?p.mute():p.unMute();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()}};
-window.onYouTubeIframeAPIReady=function(){p=new YT.Player('yt',{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,loop:1,playlist:ID,playsinline:1,rel:0},events:{onReady(){ready=true;if(want){apply();p.playVideo()}},onStateChange(e){if(e.data===0){p.seekTo(0);p.playVideo()}}}})};
+/* background music: Mangalyam (Saathiya, official YRF upload) via YouTube (embed only), tap-to-open fade-in */
+window.MU=(function(){const ID='I1pTqx8u9PY',P={},R={};let p=null,want=false,vol=0,muted=false,picked=false;
+function ok(){return p&&R[p._l]}
+function apply(){if(!ok())return;p.setVolume(Math.round(vol*100));muted?p.mute():p.unMute()}
+function pick(l){if(picked)return p;picked=true;if(!P[l])l=P.en?'en':'gu';p=P[l]||null;
+ Object.keys(P).forEach(k=>{const w=document.getElementById('ytw-'+k);if(k===l){w&&w.classList.add('live')}else{try{P[k].destroy()}catch(e){}w&&w.remove();delete P[k]}});return p}
+const o={play(){want=true;if(!picked)pick('en');if(ok()){apply();if(p.getPlayerState()!==1)p.playVideo()}return Promise.resolve()},
+get volume(){return vol},set volume(v){vol=v;if(ok())p.setVolume(Math.round(v*100))},
+get muted(){return muted},set muted(m){muted=m;if(!ok())return;m?p.mute():p.unMute();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()},
+_pick:pick,get picked(){return picked}};
+window.onYouTubeIframeAPIReady=function(){['en','gu'].forEach(l=>{if(picked)return;const w=document.createElement('div');w.id='ytw-'+l;w.className='ytw';w.setAttribute('aria-hidden','true');
+ w.innerHTML='<div id="yt-'+l+'"></div>';document.body.appendChild(w);
+ const pl=new YT.Player('yt-'+l,{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,loop:1,playlist:ID,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
+  onReady(){R[l]=1;if(!picked)pl.setVolume(0);if(picked&&p===pl&&want){apply();pl.playVideo()}window._ytPlace&&window._ytPlace()},
+  onStateChange(e){if(e.data===0){pl.seekTo(0);pl.playVideo()}if((e.data===1||e.data===3)&&!picked&&window._ytTap)window._ytTap(l)}}});pl._l=l;P[l]=pl})};
 const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
 return o})();
 </script>
@@ -929,6 +942,17 @@ document.documentElement.classList.add('js');
   '<small class="snd-note">sound on</small>';
  cap.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l);cap.classList.add('chosen');b.classList.add('on');openInv()}));
 })();
+</script>
+<script>
+/* 17 Dec: keep each hidden player under its language button, trimmed to the button, until the invite opens */
+;(()=>{const cap=document.querySelector('#gate .cap.pick');if(!cap)return;
+ const place=window._ytPlace=()=>{if(window.MU.picked||document.body.classList.contains('open'))return;['en','gu'].forEach(l=>{const w=document.getElementById('ytw-'+l),b=cap.querySelector('[data-l='+l+']');if(!w||!b)return;
+  const r=b.getBoundingClientRect();if(!r.width){w.style.display='none';return}
+  const iy=Math.max(0,(200-r.height)/2);
+  w.style.display='block';w.style.width=r.width+'px';w.style.left=r.left+'px';w.style.top=(r.top+r.height/2-100)+'px';
+  w.style.clipPath=w.style.webkitClipPath='inset('+iy+'px 0px)'})};
+ window._ytTap=l=>{if(window.MU.picked)return;const b=cap.querySelector('[data-l='+l+']');window.MU._pick(l);setLang(l);cap.classList.add('chosen');b&&b.classList.add('on');openInv()};
+ const t=setInterval(()=>{place();if(window.MU.picked||document.body.classList.contains('open'))clearInterval(t)},300);addEventListener('resize',place)})();
 </script>
 </body>
 </html>
