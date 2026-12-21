@@ -626,27 +626,20 @@ html:not(.js) #pnav{display:none}
   <div class="sm it">invites you to celebrate with them</div>
   <div class="scroll-cue" id="open"><span>Tap to open</span><small>sound on</small></div></div></div><label for="go" class="tapopen" aria-label="Open the invitation"></label>
  </div>
-<style>
-/* 21 Dec: a hidden YouTube player covers the door once it is ready; the guest's tap lands on the player, which phones allow to start sound, and the player then opens the invite */
-.ytw{position:fixed;inset:0;z-index:40;opacity:.01;pointer-events:none;-webkit-tap-highlight-color:transparent}
-.ytw.rd{pointer-events:auto}
-.ytw>div,.ytw iframe{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;max-width:none!important;border:0}
-.ytw.live{pointer-events:none!important;z-index:-1}
-</style>
 <script>
-/* background music: background song via YouTube (embed only), same tap-to-open fade-in as before */
-window.MU=(function(){const ID='g6fnFALEseI';let p=null,ready=false,want=false,vol=0,muted=false,tapped=false;
-function apply(){p.setVolume(Math.round(vol*100));muted?p.mute():p.unMute()}
-const o={play(){want=true;const w=document.getElementById('ytw');w&&w.classList.add('live');if(ready){apply();if(p.getPlayerState()!==1)p.playVideo()}return Promise.resolve()},
-get volume(){return vol},set volume(v){vol=v;if(ready)p.setVolume(Math.round(v*100))},
-get muted(){return muted},set muted(m){muted=m;if(!ready)return;m?p.mute():p.unMute();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()}};
-window.onYouTubeIframeAPIReady=function(){const w=document.createElement('div');w.id='ytw';w.className='ytw';w.setAttribute('aria-hidden','true');w.innerHTML='<div id="yt"></div>';document.body.appendChild(w);
- p=new YT.Player('yt',{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,loop:1,playlist:ID,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
-  onReady(){ready=true;if(want){apply();p.playVideo()}else{p.setVolume(0);if(!document.body.classList.contains('open'))w.classList.add('rd')}},
-  onStateChange(e){if(e.data===0){p.seekTo(0);p.playVideo()}
-   if((e.data===1||e.data===3)&&!want&&!tapped){tapped=true;w.classList.add('live');if(typeof openInv==='function')openInv()}}}})};
-const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
-return o})();
+/* 21 Dec (Rachit): background song is his own Kudmayi file, from 6 s, started on the tap that opens the invite (iPhones allow sound only from a tap); no YouTube, so no ads */
+window.MU=(function(){const a=new Audio();a.src='/pratha-rachit/audio/kudmayi.mp3';a.preload='auto';a.loop=true;a.setAttribute('playsinline','');
+let want=false,vol=0,muted=false;
+function apply(){try{a.volume=Math.max(0,Math.min(1,vol))}catch(e){}a.muted=muted}
+const o={play(){want=true;apply();const p=a.play();return p&&p.catch?p.catch(()=>{}):Promise.resolve()},
+get volume(){return vol},set volume(v){vol=v;apply()},
+get muted(){return muted},set muted(m){muted=m;apply();if(!m&&want&&a.paused)a.play().catch(()=>{})},
+get live(){return want&&!a.paused&&!muted}};
+/* if a browser held back the first start, the guest's next tap starts it */
+document.addEventListener('pointerdown',()=>{if(want&&a.paused&&!muted)a.play().catch(()=>{})},true);
+/* quiet while the guest is in another app, back on return */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(want&&!muted)a.play().catch(()=>{})});
+window._audio=a;return o})();
 </script>
 <script>
 const $=s=>document.querySelector(s),st=$('#stage'),pg=[...document.querySelectorAll('.pg')],mu=window.MU;
