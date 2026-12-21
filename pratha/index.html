@@ -615,7 +615,17 @@ html[lang=gu] .names{font-size:8cqw;line-height:1.4}
 </div><div id="dots"></div><button type="button" id="nxt" aria-label="Next page"><i class="ring"><i class="chev"></i></i><span class="t-touch">Swipe up</span><span class="t-mouse">Scroll down</span></button>
  <div id="acts"></div>
  <nav id="pnav" aria-label="Pages"><button type="button" class="pv" aria-label="Previous page" hidden><i></i>Previous</button><button type="button" class="nx" aria-label="Next page" hidden>Next<i></i></button></nav>
- <div id="snd"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wv" d="M16 8.5c1.4 1 1.4 6 0 7M18.5 6c2.8 2.2 2.8 9.8 0 12"/></svg></div>
+ <button type="button" id="lng" aria-label="Change language"></button>
+<style>/* 21 Dec (Rachit): a guest who opened in the wrong language can switch back */
+#lng{position:absolute;z-index:9;top:calc(env(safe-area-inset-top) + 6cqw);left:4cqw;height:8cqw;padding:0 3.2cqw;border-radius:99px;border:1px solid rgba(176,138,79,.4);background:rgba(255,251,245,.72);color:#7a5528;font:600 2.7cqw/1 Cg,Guj,Georgia,serif;letter-spacing:.04em;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.open #lng{display:flex}
+</style>
+<script>(()=>{const b=document.getElementById('lng');if(!b)return;
+ const label=()=>{b.textContent=window.LANG==='gu'?'English':'ગુજરાતી';b.lang=window.LANG==='gu'?'en':'gu'};
+ label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const u=new URL(location.href);u.searchParams.set('lang',window.LANG==='gu'?'en':'gu');location.replace(u.toString())});
+})();</script>
+<div id="snd"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wv" d="M16 8.5c1.4 1 1.4 6 0 7M18.5 6c2.8 2.2 2.8 9.8 0 12"/></svg></div>
  <div id="toast"></div>
 </div>
 <div id="world"><div id="doors"><div class="dl"><div class="face"><svg class="orn" viewBox="62 175 376 1510" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
