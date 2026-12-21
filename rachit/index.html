@@ -814,31 +814,34 @@ document.documentElement.classList.add('js');
 })();
 </script>
 <style>
-/* 21 Dec (Rachit): the wishes board as a mannat dor. Each wish is a paper tag tied with a marigold onto one red and gold sacred thread,
-   hanging in a zigzag under a marigold toran, swaying gently like tags on a wishing tree. Same words, names and order as before. */
-#wish .wb{background-color:rgba(253,248,240,.94);background-image:radial-gradient(rgba(176,138,79,.13) .28cqw,transparent .34cqw);background-size:4.2cqw 4.2cqw;padding-top:3.4cqw}
+/* 21 Dec (Rachit): the wishes board as a mannat dor. Each wish is a paper tag tied with a marigold onto one sacred red and gold thread,
+   hanging under a marigold and blush-rose toran and swaying gently like tags on a wishing tree. Same words, names and order as before. */
+#wish .wb{background-color:rgba(253,248,240,.95);padding-top:3.4cqw}
 #wish .wbh{margin-bottom:0}
-#wish .wbh::after{content:"";display:block;width:66cqw;max-width:100%;height:5.4cqw;margin:1.6cqw auto 0;
- background:radial-gradient(ellipse 1cqw 1.7cqw at 50% 50%,#5f8a3a 0 92%,transparent 100%) 1.6cqw 2.4cqw/9cqw 3.6cqw repeat-x,
-  radial-gradient(circle at 1.5cqw 1.2cqw,#fbbf3a 0 .5cqw,#f28c1b .55cqw 1.05cqw,#c9551a 1.1cqw 1.25cqw,transparent 1.3cqw) 0 0/6cqw 2.6cqw repeat-x,
-  radial-gradient(circle at 1.5cqw 1.2cqw,#fff1b8 0 .45cqw,#f7c843 .5cqw 1.05cqw,#d99a1c 1.1cqw 1.25cqw,transparent 1.3cqw) 3cqw 0/6cqw 2.6cqw repeat-x,
-  linear-gradient(#b3261e,#b3261e) 0 1.1cqw/100% .22cqw no-repeat}
-#wish .wlist{gap:5.6cqw;padding:5.4cqw 3cqw 6cqw}
-#wish .wn{position:relative;margin:0 5cqw 0 0;padding:5cqw 4cqw 2.8cqw;border-radius:1.6cqw;
- background:linear-gradient(180deg,#fffcf4,#fbf0dc);border:1px solid rgba(176,138,79,.85);
- box-shadow:inset 0 0 0 .9cqw #fffcf4,inset 0 0 0 1.05cqw rgba(176,138,79,.45),0 1.2cqw 2.6cqw rgba(110,72,28,.18);
+#wish .wbh::after{content:"";display:block;width:66cqw;max-width:100%;height:6.8cqw;margin:1.6cqw auto 0;
+ background:radial-gradient(ellipse .8cqw 1.9cqw at 50% 50%,#7c9a4e 0 70%,rgba(124,154,78,0) 100%) 1.6cqw 2.6cqw/9cqw 4.2cqw repeat-x,
+  radial-gradient(ellipse .8cqw 1.7cqw at 50% 50%,#93ad62 0 70%,rgba(147,173,98,0) 100%) 6.1cqw 2.6cqw/9cqw 3.8cqw repeat-x,
+  radial-gradient(circle at 1.5cqw 1.2cqw,#f6d27a 0 .45cqw,#f0a94a .55cqw .95cqw,#e08a2e 1.05cqw 1.15cqw,rgba(224,138,46,0) 1.45cqw) 0 0/6cqw 2.6cqw repeat-x,
+  radial-gradient(circle at 1.5cqw 1.2cqw,#fdeeea 0 .45cqw,#f3c6c0 .55cqw .95cqw,#e3a49c 1.05cqw 1.15cqw,rgba(227,164,156,0) 1.45cqw) 3cqw 0/6cqw 2.6cqw repeat-x,
+  linear-gradient(#9e2b25,#9e2b25) 0 1.1cqw/100% .22cqw no-repeat}
+#wish .wlist{gap:5.6cqw;padding:5.4cqw 3cqw 6cqw;scrollbar-width:none}
+#wish .wlist::-webkit-scrollbar{display:none}
+#wish .wn{--r:-1.5deg!important;position:relative;margin:0 2.4cqw 0 0;padding:5cqw 4cqw 2.8cqw;border-radius:1.6cqw;
+ background:linear-gradient(180deg,#fffcf4,#fbf0dc);border:1px solid rgba(190,148,78,.75);
+ box-shadow:inset 0 0 0 .9cqw #fffcf4,0 1cqw 2.4cqw rgba(110,72,28,.16);
  transform:none;rotate:var(--r);transform-origin:50% -1cqw;animation:wtie 1s cubic-bezier(.16,1,.3,1) both,wsway 5.5s ease-in-out 1s infinite alternate}
-#wish .wn:nth-child(even){margin:0 0 0 5cqw}
+#wish .wn:nth-child(even){--r:1.3deg!important;margin:0 0 0 2.4cqw}
 /* the thread runs down the middle of the board, from the toran through every knot */
-#wish .wn::before{content:"";position:absolute;left:calc(50% + 2.5cqw);top:-5.8cqw;height:6.6cqw;width:.75cqw;margin-left:-.375cqw;border-radius:1cqw;
- background:repeating-linear-gradient(-58deg,#b3261e 0 .7cqw,#e8a92c .7cqw 1.15cqw,#b3261e 1.15cqw 1.9cqw);box-shadow:0 .15cqw .3cqw rgba(90,30,10,.25)}
-#wish .wn:nth-child(even)::before{left:calc(50% - 2.5cqw)}
+#wish .wn::before{content:"";position:absolute;left:calc(50% + 1.2cqw);top:-5.8cqw;height:6.6cqw;width:.7cqw;margin-left:-.35cqw;border-radius:1cqw;
+ background:repeating-linear-gradient(-58deg,#9e2b25 0 .7cqw,#d4a24c .7cqw 1.15cqw,#9e2b25 1.15cqw 1.9cqw);box-shadow:0 .15cqw .3cqw rgba(90,30,10,.2)}
+#wish .wn:first-child::before{top:-7.4cqw;height:8.2cqw}
+#wish .wn:nth-child(even)::before{left:calc(50% - 1.2cqw)}
 /* a marigold where each tag is tied */
-#wish .wn::after{content:"";position:absolute;left:calc(50% + 2.5cqw);top:-1.6cqw;width:4.4cqw;height:4.4cqw;margin-left:-2.2cqw;border-radius:50%;
- background:radial-gradient(circle,#9c4a12 0 14%,#fbbf3a 16% 34%,#f28c1b 36% 58%,#d4621a 60% 70%,transparent 72%),
-  conic-gradient(from 10deg,#f6a623,#e2761b,#f6a623,#e2761b,#f6a623,#e2761b,#f6a623,#e2761b,#f6a623);
- box-shadow:0 .3cqw .7cqw rgba(120,60,10,.35)}
-#wish .wn:nth-child(even)::after{left:calc(50% - 2.5cqw)}
+#wish .wn::after{content:"";position:absolute;left:calc(50% + 1.2cqw);top:-1.6cqw;width:4.4cqw;height:4.4cqw;margin-left:-2.2cqw;border-radius:50%;
+ background:radial-gradient(circle,#b5651d 0 8%,#f6d27a 10% 30%,#f0a94a 33% 58%,#e08a2e 61% 69%,rgba(224,138,46,0) 72%),
+  conic-gradient(from 10deg,#f3b45a,#e3923a,#f3b45a,#e3923a,#f3b45a,#e3923a,#f3b45a,#e3923a,#f3b45a);
+ box-shadow:0 .3cqw .7cqw rgba(120,60,10,.28)}
+#wish .wn:nth-child(even)::after{left:calc(50% - 1.2cqw)}
 #wish .wn p{font-size:3.5cqw;line-height:1.48;text-align:center}
 #wish .wn b{text-align:center;margin-top:1.6cqw}
 #wish .wn b::before{content:"";display:block;width:16cqw;height:1px;margin:0 auto 1.4cqw;background:linear-gradient(90deg,transparent,rgba(176,138,79,.7),transparent)}
