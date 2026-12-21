@@ -450,18 +450,20 @@ html:not(.js) #pnav{display:none}
 @media (prefers-reduced-motion:reduce){#bg .ly .jf{display:none}}
 /* 5 Dec: Sagai evening to Sangeet night loop */
 #bg .ly .ngt{position:absolute;inset:0;background:var(--n) center/cover no-repeat;opacity:0;pointer-events:none}
-#bg .ly.on .ngt{animation:sgN 16s ease-in-out infinite}
+#bg .ly.on .ngt{animation:sgN 2s ease-in-out both}
 #bg .ly .dk{position:absolute;inset:0;background:linear-gradient(#1f2550 0%,#1f2550 38%,#33375f 50%,#6a6690 58%,#c9c2c8 68%,#e4dedb 100%);
  mix-blend-mode:multiply;opacity:0;pointer-events:none}
-#bg .ly.on .dk{animation:sgD 16s ease-in-out infinite}
+#bg .ly.on .dk{animation:sgD 2s ease-in-out both}
 /* round 6 (critic round 5): dusk falls mostly on the sky and the upper set; the floor and its candles dim only a little,
    so the light only falls from evening to night. Dusk 5.4-7.2 s, night 6.7-7.4 s; back: night goes 14.4-15.0 s, then
    evening light returns */
 /* round 7 (critic round 6): the horizon haze dims with the sky; dusk is complete (6.9 s) before a 0.5 s swap, and the
    return is the exact reverse: swap back 14.4-14.9 s under full dusk, then light returns 14.9-16 s */
-@keyframes sgD{0%,32%{opacity:0}43%,93%{opacity:.55}100%{opacity:0}}
-@keyframes sgN{0%,43%{opacity:0}46%,90%{opacity:1}93%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){#bg .ly.on .dk,#bg .ly.on .ngt{animation:none;opacity:0}}
+/* 21 Dec (Pratha): the change to night was still too long; it now settles within about 2 s like every other page and stays at night.
+   Dusk 0.3-1.2 s, then the night swap 1.2-1.7 s under full dusk */
+@keyframes sgD{0%,15%{opacity:0}60%,100%{opacity:.55}}
+@keyframes sgN{0%,60%{opacity:0}85%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#bg .ly.on .dk{animation:none;opacity:0}#bg .ly.on .ngt{animation:none;opacity:1}}
 .pg.night[data-ly=sagai] .ln:not(.dcl){text-shadow:0 0 2.4cqw rgba(30,14,40,.95),0 0 .6cqw rgba(30,14,40,.95),0 .2cqw .5cqw rgba(30,14,40,.8)}
 .pg.night[data-ly=sagai] .ln:not(.dcl) .ic{filter:drop-shadow(0 0 .8cqw rgba(30,14,40,.95))}
 /* 2 Dec: Mandap Muhurat & Mamera */
@@ -666,18 +668,23 @@ html[lang=gu] .names{font-size:8cqw;line-height:1.4}
 <script>
 /* background music: Kudmayi (Film Version, Rocky Aur Rani Kii Prem Kahaani, official Saregama Music upload) via YouTube (embed only), tap-to-open fade-in */
 window.MU=(function(){const ID='3qpxJEp4Ec4',S=21,P={},R={};let p=null,want=false,vol=0,muted=false,picked=false;
+/* 21 Dec: YouTube can put an ad before the song. The player stays muted until the song's own time moves on (an ad does not move it), then the song fades in */
+let gate=false,g=0,last=null,wt=0;
 function ok(){return p&&R[p._l]}
-function apply(){if(!ok())return;p.setVolume(Math.round(vol*100));muted?p.mute():p.unMute()}
+function apply(){if(!ok())return;p.setVolume(Math.round(vol*g*100));(muted||!gate)?p.mute():p.unMute()}
+function open(){if(gate)return;gate=true;clearInterval(wt);const f=setInterval(()=>{g=Math.min(1,g+.1);apply();if(g>=1)clearInterval(f)},120)}
+function watch(){if(wt||gate)return;wt=setInterval(()=>{if(!ok())return;let s=-1,t=0;try{s=p.getPlayerState();t=p.getCurrentTime()||0}catch(e){return}
+ if(s===1&&last!==null&&t>last+.1&&t<last+3&&t>=S-1)open();last=s===1?t:null},250)}
 function pick(l){if(picked)return p;picked=true;if(!P[l])l=P.en?'en':'gu';p=P[l]||null;
  Object.keys(P).forEach(k=>{const w=document.getElementById('ytw-'+k);if(k===l){w&&w.classList.add('live')}else{try{P[k].destroy()}catch(e){}w&&w.remove();delete P[k]}});return p}
-const o={play(){want=true;if(!picked)pick('en');if(ok()){apply();if(p.getPlayerState()!==1)p.playVideo()}return Promise.resolve()},
-get volume(){return vol},set volume(v){vol=v;if(ok())p.setVolume(Math.round(v*100))},
-get muted(){return muted},set muted(m){muted=m;if(!ok())return;m?p.mute():p.unMute();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()},
+const o={play(){want=true;if(!picked)pick('en');watch();if(ok()){apply();if(p.getPlayerState()!==1)p.playVideo()}return Promise.resolve()},
+get volume(){return vol},set volume(v){vol=v;if(ok())p.setVolume(Math.round(v*g*100))},
+get muted(){return muted},set muted(m){muted=m;if(!ok())return;apply();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()},
 _pick:pick,get picked(){return picked}};
 window.onYouTubeIframeAPIReady=function(){['en','gu'].forEach(l=>{if(picked)return;const w=document.createElement('div');w.id='ytw-'+l;w.className='ytw';w.setAttribute('aria-hidden','true');
  w.innerHTML='<div id="yt-'+l+'"></div>';document.body.appendChild(w);
  const pl=new YT.Player('yt-'+l,{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,start:S,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
-  onReady(){R[l]=1;if(!picked)pl.setVolume(0);if(picked&&p===pl&&want){apply();pl.playVideo()}window._ytPlace&&window._ytPlace()},
+  onReady(){R[l]=1;if(!picked){pl.setVolume(0);pl.mute()}if(picked&&p===pl&&want){apply();pl.playVideo()}window._ytPlace&&window._ytPlace()},
   onStateChange(e){if(e.data===0){pl.seekTo(S,true);pl.playVideo()}if((e.data===1||e.data===3)&&!picked&&window._ytTap)window._ytTap(l)}}});pl._l=l;P[l]=pl})};
 const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
 return o})();
