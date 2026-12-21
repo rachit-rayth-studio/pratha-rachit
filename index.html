@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://rachit-rayth-studio.github.io/pratha-rachit/">
 <meta property="og:title" content="Pratha &amp; Rachit · 16, 17 &amp; 18 January 2027 · Jaipur">
 <meta property="og:description" content="Tap to open your invitation.">
-<meta property="og:image" content="https://rachit-rayth-studio.github.io/pratha-rachit/preview-pr-gold.jpg">
+<meta property="og:image" content="https://rachit-rayth-studio.github.io/pratha-rachit/preview-pr-gold-jan.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="robots" content="noindex">
@@ -680,7 +680,7 @@ function pick(l){if(picked)return p;picked=true;if(!P[l])l=P.en?'en':'gu';p=P[l]
 const o={play(){want=true;if(!picked)pick('en');watch();if(ok()){apply();if(p.getPlayerState()!==1)p.playVideo()}return Promise.resolve()},
 get volume(){return vol},set volume(v){vol=v;if(ok())p.setVolume(Math.round(v*g*100))},
 get muted(){return muted},set muted(m){muted=m;if(!ok())return;apply();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()},
-_pick:pick,get picked(){return picked}};
+_pick:pick,get picked(){return picked},get live(){return gate&&!muted}};
 window.onYouTubeIframeAPIReady=function(){['en','gu'].forEach(l=>{if(picked)return;const w=document.createElement('div');w.id='ytw-'+l;w.className='ytw';w.setAttribute('aria-hidden','true');
  w.innerHTML='<div id="yt-'+l+'"></div>';document.body.appendChild(w);
  const pl=new YT.Player('yt-'+l,{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,start:S,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
@@ -700,7 +700,7 @@ pg.forEach(p=>[...p.querySelector('.in').children].forEach((c,i)=>c.style.transi
 let cur=-1;
 const dots=$('#dots');pg.forEach((p,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});const dd=[...dots.children];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
-function ics(ids){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kanpara//PR2027//EN'];ids.forEach(k=>{const[e,s,d]=EV[k];L.push('BEGIN:VEVENT','UID:pr2027-'+k+'@kanpara','DTSTAMP:20261114T000000Z','DTSTART;TZID=Asia/Kolkata:'+s,'DURATION:PT2H','SUMMARY:'+e+' · '+(window.NM||'Pratha & Rachit'),'LOCATION:New Haveli\\, Mansarovar\\, Jaipur','DESCRIPTION:Dress code: '+d,'END:VEVENT')});L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='Pratha-Rachit-Wedding.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendar file ready')}
+function ics(ids){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kanpara//PR2027//EN','BEGIN:VTIMEZONE','TZID:Asia/Kolkata','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0530','TZOFFSETTO:+0530','TZNAME:IST','END:STANDARD','END:VTIMEZONE'];ids.forEach(k=>{const[e,s,d]=EV[k];L.push('BEGIN:VEVENT','UID:pr2027-'+k+'@kanpara','DTSTAMP:20261114T000000Z','DTSTART;TZID=Asia/Kolkata:'+s,'DURATION:PT2H','SUMMARY:'+e+' · '+(window.NM||'Pratha & Rachit'),'LOCATION:New Haveli\\, Mansarovar\\, Jaipur','DESCRIPTION:Dress code: '+d,'END:VEVENT')});L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='Pratha-Rachit-Wedding.ics';document.body.appendChild(a);a.click();a.remove();toast(window.LANG==='gu'?'કૅલેન્ડર ફાઇલ તૈયાર છે':'Calendar file ready')}
 function share(){const d={title:(window.NM||'Pratha & Rachit'),text:(window.FAM||'The Kanpara family')+' invites you to the wedding of '+(window.NM||'Pratha & Rachit')+' · 16, 17 & 18 January 2027 · New Haveli, Jaipur',url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Link copied')}}
 function acts(i){const A=$('#acts');A.innerHTML='';const add=(l,f)=>{const b=document.createElement('span');b.className='pill';b.textContent=l;b.onclick=e=>{e.stopPropagation();f()};A.appendChild(b)};
  if(i===0)add('Directions',()=>open(VENUE,'_blank'));if(PAGE_EV[i])add('Save these dates',()=>ics(PAGE_EV[i]));if(i===8){add('Save all dates',()=>ics(EV.map((_,k)=>k)));add('Directions',()=>open(VENUE,'_blank'));add('Share',share)}
@@ -755,7 +755,7 @@ rs();addEventListener('resize',rs);
  // no depth or parallax: Rachit, 18 Nov, the background must stay still
  // countdown, calm: updates once a minute
  const cd=$('#cd'),T=Date.parse('2027-01-16T12:00:00+05:30');
- function tick(){const ms=T-Date.now();if(ms<=0){cd.innerHTML=Date.now()<Date.parse('2027-01-19T06:00:00+05:30')?'<b>The celebrations are on</b>':'<b>Thank you for celebrating with us</b>';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);cd.innerHTML=d>0?'<b>'+d+' days</b>to go':'<b>'+h+' hours</b>to go'}
+ function tick(){const ms=T-Date.now();if(ms<=0){cd.innerHTML=Date.now()<Date.parse('2027-01-19T06:00:00+05:30')?'<b>The celebrations are on</b>':'<b>Thank you for celebrating with us</b>';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);const gu=window.LANG==='gu',hh=Math.max(1,h);cd.innerHTML=d>0?'<b>'+d+(gu?' દિવસ':d===1?' day':' days')+'</b>'+(gu?'બાકી':'to go'):'<b>'+hh+(gu?' કલાક':hh===1?' hour':' hours')+'</b>'+(gu?'બાકી':'to go')}
  if(cd){tick();setInterval(tick,6e4)}
 })();
 // buttons as real links (the shared-link viewer blocks downloads and pop-ups); calendar via Google + .ics
@@ -769,8 +769,13 @@ function acts(i){const A=$('#acts');A.innerHTML='';closeCal();
  A.classList.toggle('last',i===pg.length-1);
  A.classList.toggle('on',!!A.children.length)}
 function closeCal(){const c=document.getElementById('cal');if(c)c.remove()}
+/* 21 Dec: the calendar list reads like the pages: 12-hour times, Hast Melap on the 18th at night, Gujarati when chosen */
+function calName(k){const n=EV[k][0];if(window.LANG!=='gu')return n;const g={'Mehendi':'મહેંદી'}[n];return g||(window.T?T(n):n)}
+function calWhen(k){const s=EV[k][1];let d=+s.slice(6,8);const H=+s.slice(9,11),M=s.slice(11,13),late=H<5;if(late)d--;const h12=(H%12)||12;
+ if(window.LANG==='gu'){const w=late||H>=20?'રાત્રે':H<12?'સવારે':H<16?'બપોરે':'સાંજે';return d+' જાન્યુ. · '+w+' '+h12+':'+M}
+ return d+' Jan'+(late?' night':'')+' · '+h12+':'+M+' '+(H<12?'AM':'PM')}
 function openCal(ids){closeCal();const c=document.createElement('div');c.id='cal';c.onclick=e=>e.stopPropagation();
- c.innerHTML='<div class="ct">Add to your calendar</div>'+ids.map(k=>'<a href="'+gcal(k)+'" target="_blank" rel="noopener"><span>'+EV[k][0]+'</span><small>'+EV[k][1].slice(6,8)+' Jan · '+EV[k][1].slice(9,11)+':'+EV[k][1].slice(11,13)+'</small></a>').join('')+'<button type="button" class="ics">Apple or Outlook file</button><button type="button" class="x">Close</button>';
+ c.innerHTML='<div class="ct">Add to your calendar</div>'+ids.map(k=>'<a href="'+gcal(k)+'" target="_blank" rel="noopener"><span>'+calName(k)+'</span><small>'+calWhen(k)+'</small></a>').join('')+'<button type="button" class="ics">Apple or Outlook file</button><button type="button" class="x">Close</button>';
  c.querySelector('.ics').onclick=()=>ics(ids);c.querySelector('.x').onclick=closeCal;st.appendChild(c)}
 document.documentElement.classList.add('js');
 
@@ -850,7 +855,7 @@ document.documentElement.classList.add('js');
   st.dataset.mood=(p&&k&&L.some(l=>l.dataset.k===k)&&p.dataset.mood)||'';
   st.dataset.ly=k||'';st.dataset.kind=p&&p.classList.contains('evp')?'evp':'';
   pg.forEach(q=>q.classList.toggle('lit',!L.some(l=>l.dataset.k===q.dataset.ly)));
-  const D=document.querySelector('#dots');if(D){D.classList.add('tick');clearTimeout(D._t);D._t=setTimeout(()=>D.classList.remove('tick'),1900)}};
+  const D=document.querySelector('#dots');if(D){D.classList.add('tick');clearTimeout(D._t);D._t=setTimeout(()=>D.classList.remove('tick'),1000)}};
  // event pages show their text at once (like a PDF page), so they never wait for the fade
  document.querySelectorAll('.pg.evp').forEach(p=>p.classList.add('on'));
 })();
@@ -895,8 +900,8 @@ document.documentElement.classList.add('js');
   if(i===cur)return;
   busy=true;tgt=i;st.classList.add('turn');
   setTimeout(()=>{sc.scrollTo({top:i*sc.clientHeight,behavior:'auto'});
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('turn');
-    setTimeout(()=>{busy=false;tgt=-1;const n=q;q=-1;if(n>=0&&n!==cur)go(n)},HOLD)}))},OUT)};
+   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{st.classList.remove('turn');
+    setTimeout(()=>{busy=false;tgt=-1;const n=q;q=-1;if(n>=0&&n!==cur)go(n)},HOLD)},!rm&&pg[i]&&pg[i].classList.contains('evp')?200:0)))},OUT)};
  const box=document.getElementById('scr'),si=box?pg.indexOf(box.closest('.pg')):-1;if(si<0)return;
  let freed=false,t=0;const free=()=>{if(freed)return;freed=true;clearTimeout(t);nav.classList.remove('wait')};
  new MutationObserver(()=>{if(box.classList.contains('done'))free()}).observe(box,{attributes:true,attributeFilter:['class']});
@@ -967,6 +972,33 @@ document.documentElement.classList.add('js');
   w.style.clipPath=w.style.webkitClipPath='inset('+iy+'px 0px)'})};
  window._ytTap=l=>{if(window.MU.picked)return;const b=cap.querySelector('[data-l='+l+']');window.MU._pick(l);setLang(l);cap.classList.add('chosen');b&&b.classList.add('on');openInv()};
  const t=setInterval(()=>{place();if(window.MU.picked||document.body.classList.contains('open'))clearInterval(t)},300);addEventListener('resize',place)})();
+</script>
+<style>
+/* 21 Dec review (Pratha's link) */
+/* Sagai & Sangeet: night is the resting state, so leaving the page never flashes back to evening */
+#bg .ly .ngt{opacity:1}
+/* event pictures: the new one fades in on top and the old one stays under it until covered (no pale flash between pages) */
+#bg .ly{transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+#bg .ly.on{z-index:1}
+#bg .ly:not(.on){transition:opacity 0s linear .7s}
+#stage[data-ly=""] #bg .ly:not(.on){transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+#stage[data-kind=evp] #dots{transition:opacity .4s ease}
+/* closing page: its two script lines fade in with the rest instead of popping in */
+.pg .in>.ev{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .8s ease,letter-spacing 1.2s cubic-bezier(.16,1,.3,1)}
+/* nothing can be tapped before it has faded in */
+@keyframes holdIn{from{opacity:0;visibility:hidden}}
+/* Gujarati: times fit inside their gold frames, the closing lines fit the width, two-line titles have room, labels centred */
+html[lang=gu] .info .tile b{font-size:4.4cqw}
+html[lang=gu] .info.two .tile:not(.cal) b{font-size:3.9cqw}
+html[lang=gu] .pg.cls .ev{font-size:6cqw!important;line-height:1.3}
+html[lang=gu] .pg.evp .ev.lg.mm{line-height:1.25}
+html[lang=gu] .info .cal .mo,html[lang=gu] .info .cal .dw,html[lang=gu] .pg .day{text-indent:0}
+#wv{transition:opacity .4s ease}
+@media (prefers-reduced-motion:reduce){#bg{transition:opacity .3s ease!important}#bg .ly,#bg .ly:not(.on),#stage[data-ly=""] #bg .ly:not(.on){transition:none!important}}
+</style>
+<script>
+/* 21 Dec: the sound icon follows the song (no waves while YouTube is still loading or showing an ad) */
+;(()=>{const w=document.getElementById('wv');if(!w||!window.MU)return;setInterval(()=>{if(document.body.classList.contains('open'))w.style.opacity=window.MU.live?1:0},400)})();
 </script>
 </body>
 </html>
