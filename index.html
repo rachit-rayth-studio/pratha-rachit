@@ -976,6 +976,10 @@ html[lang=gu] .pg.cls .ev{font-size:6cqw!important;line-height:1.3}
 html[lang=gu] .pg.evp .ev.lg.mm{line-height:1.25}
 html[lang=gu] .info .cal .mo,html[lang=gu] .info .cal .dw,html[lang=gu] .pg .day{text-indent:0}
 #wv{transition:opacity .4s ease}
+/* 21 Dec (Rachit): once the date is scratched, the empty gold card closes up, so names, date and venue sit together as one block */
+.scratch{transition:padding .8s cubic-bezier(.2,.7,.2,1),margin .8s cubic-bezier(.2,.7,.2,1)}
+.scratch.done{padding:1.4cqw 6cqw;margin:1.2cqw 0 .8cqw}
+.scratch.done .date{font-size:5.6cqw}
 /* calendar list: a clear gap between a long name and its time */
 #cal a{gap:3cqw}#cal a span{font-size:5.4cqw;white-space:nowrap}#cal a small{letter-spacing:.06em;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#bg{transition:opacity .3s ease!important}#bg .ly,#bg .ly:not(.on),#stage[data-ly=""] #bg .ly:not(.on){transition:none!important}}
