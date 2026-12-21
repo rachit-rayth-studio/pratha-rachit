@@ -666,29 +666,20 @@ html[lang=gu] .names{font-size:8cqw;line-height:1.4}
 .ytw.live{pointer-events:none}
 </style>
 <script>
-/* background music: Kudmayi (Film Version, Rocky Aur Rani Kii Prem Kahaani, official Saregama Music upload) via YouTube (embed only), tap-to-open fade-in */
-window.MU=(function(){const ID='3qpxJEp4Ec4',S=21,P={},R={};let p=null,want=false,vol=0,muted=false,picked=false;
-/* 21 Dec: YouTube can put an ad before the song. The volume stays at zero until the song's own time moves on (an ad does not move it), then the song fades in.
-   Never muted by the page: iPhones do not let a page unmute a player afterwards, so a mute would leave the song silent there. iPhones also ignore volume, so an ad can still be heard on an iPhone. */
-let gate=false,g=0,last=null,wt=0;
-function ok(){return p&&R[p._l]}
-function apply(){if(!ok())return;p.setVolume(Math.round(vol*g*100));muted?p.mute():p.unMute()}
-function open(){if(gate)return;gate=true;clearInterval(wt);const f=setInterval(()=>{g=Math.min(1,g+.1);apply();if(g>=1)clearInterval(f)},120)}
-function watch(){if(wt||gate)return;wt=setInterval(()=>{if(!ok())return;let s=-1,t=0;try{s=p.getPlayerState();t=p.getCurrentTime()||0}catch(e){return}
- if(s===1&&last!==null&&t>last+.1&&t<last+3&&t>=S-1)open();last=s===1?t:null},250)}
-function pick(l){if(picked)return p;picked=true;if(!P[l])l=P.en?'en':'gu';p=P[l]||null;
- Object.keys(P).forEach(k=>{const w=document.getElementById('ytw-'+k);if(k===l){w&&w.classList.add('live')}else{try{P[k].destroy()}catch(e){}w&&w.remove();delete P[k]}});return p}
-const o={play(){want=true;if(!picked)pick('en');watch();if(ok()){apply();if(p.getPlayerState()!==1)p.playVideo()}return Promise.resolve()},
-get volume(){return vol},set volume(v){vol=v;if(ok())p.setVolume(Math.round(v*g*100))},
-get muted(){return muted},set muted(m){muted=m;if(!ok())return;apply();if(!m&&want&&p.getPlayerState()!==1)p.playVideo()},
-_pick:pick,get picked(){return picked},get live(){return gate&&!muted}};
-window.onYouTubeIframeAPIReady=function(){['en','gu'].forEach(l=>{if(picked)return;const w=document.createElement('div');w.id='ytw-'+l;w.className='ytw';w.setAttribute('aria-hidden','true');
- w.innerHTML='<div id="yt-'+l+'"></div>';document.body.appendChild(w);
- const pl=new YT.Player('yt-'+l,{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,start:S,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
-  onReady(){R[l]=1;if(!picked)pl.setVolume(0);if(picked&&p===pl&&want){apply();pl.playVideo()}window._ytPlace&&window._ytPlace()},
-  onStateChange(e){if(e.data===0){pl.seekTo(S,true);pl.playVideo()}if((e.data===1||e.data===3)&&!picked&&window._ytTap)window._ytTap(l)}}});pl._l=l;P[l]=pl})};
-const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
-return o})();
+/* 21 Dec (Rachit): background music is Rachit's own Kudmayi (Film Version) file, from 6 s, looping, played by the page itself.
+   No YouTube, so no ads. It starts inside the same tap that opens the invite, which iPhones allow. */
+window.MU=(function(){const a=new Audio();a.src='/pratha-rachit/audio/kudmayi.mp3';a.preload='auto';a.loop=true;a.setAttribute('playsinline','');
+let want=false,vol=0,muted=false,picked=false;
+function apply(){try{a.volume=Math.max(0,Math.min(1,vol))}catch(e){}a.muted=muted}
+const o={play(){want=true;picked=true;apply();const p=a.play();return p&&p.catch?p.catch(()=>{}):Promise.resolve()},
+get volume(){return vol},set volume(v){vol=v;apply()},
+get muted(){return muted},set muted(m){muted=m;apply();if(!m&&want&&a.paused)a.play().catch(()=>{})},
+_pick(){picked=true;return a},get picked(){return picked},get live(){return want&&!a.paused&&!muted}};
+/* if a browser held back the first start, the guest's next tap starts it */
+document.addEventListener('pointerdown',()=>{if(want&&a.paused&&!muted)a.play().catch(()=>{})},true);
+/* quiet while the guest is in another app, back on return */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(want&&!muted)a.play().catch(()=>{})});
+window._audio=a;return o})();
 </script>
 <script>
 const $=s=>document.querySelector(s),st=$('#stage'),pg=[...document.querySelectorAll('.pg')],mu=window.MU;
@@ -963,17 +954,7 @@ document.documentElement.classList.add('js');
  cap.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l);cap.classList.add('chosen');b.classList.add('on');openInv()}));
 })();
 </script>
-<script>
-/* 17 Dec: keep each hidden player under its language button, trimmed to the button, until the invite opens */
-;(()=>{const cap=document.querySelector('#gate .cap.pick');if(!cap)return;
- const place=window._ytPlace=()=>{if(window.MU.picked||document.body.classList.contains('open'))return;['en','gu'].forEach(l=>{const w=document.getElementById('ytw-'+l),b=cap.querySelector('[data-l='+l+']');if(!w||!b)return;
-  const r=b.getBoundingClientRect();if(!r.width){w.style.display='none';return}
-  const iy=Math.max(0,(200-r.height)/2);
-  w.style.display='block';w.style.width=r.width+'px';w.style.left=r.left+'px';w.style.top=(r.top+r.height/2-100)+'px';
-  w.style.clipPath=w.style.webkitClipPath='inset('+iy+'px 0px)'})};
- window._ytTap=l=>{if(window.MU.picked)return;const b=cap.querySelector('[data-l='+l+']');window.MU._pick(l);setLang(l);cap.classList.add('chosen');b&&b.classList.add('on');openInv()};
- const t=setInterval(()=>{place();if(window.MU.picked||document.body.classList.contains('open'))clearInterval(t)},300);addEventListener('resize',place)})();
-</script>
+
 <style>
 /* 21 Dec review (Pratha's link) */
 /* Sagai & Sangeet: night is the resting state, so leaving the page never flashes back to evening */
