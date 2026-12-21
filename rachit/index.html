@@ -628,7 +628,7 @@ html:not(.js) #pnav{display:none}
  </div>
 <script>
 /* 21 Dec (Rachit): background song is his own Kudmayi file, from 6 s, started on the tap that opens the invite (iPhones allow sound only from a tap); no YouTube, so no ads */
-window.MU=(function(){const a=new Audio();a.src='/pratha-rachit/audio/kudmayi.mp3';a.preload='auto';a.loop=true;a.setAttribute('playsinline','');
+window.MU=(function(){const a=new Audio();a.src='../audio/kudmayi.mp3';a.preload='auto';a.loop=true;a.setAttribute('playsinline','');
 let want=false,vol=0,muted=false;
 function apply(){try{a.volume=Math.max(0,Math.min(1,vol))}catch(e){}a.muted=muted}
 const o={play(){want=true;apply();const p=a.play();return p&&p.catch?p.catch(()=>{}):Promise.resolve()},
