@@ -668,10 +668,11 @@ html[lang=gu] .names{font-size:8cqw;line-height:1.4}
 <script>
 /* background music: Kudmayi (Film Version, Rocky Aur Rani Kii Prem Kahaani, official Saregama Music upload) via YouTube (embed only), tap-to-open fade-in */
 window.MU=(function(){const ID='3qpxJEp4Ec4',S=21,P={},R={};let p=null,want=false,vol=0,muted=false,picked=false;
-/* 21 Dec: YouTube can put an ad before the song. The player stays muted until the song's own time moves on (an ad does not move it), then the song fades in */
+/* 21 Dec: YouTube can put an ad before the song. The volume stays at zero until the song's own time moves on (an ad does not move it), then the song fades in.
+   Never muted by the page: iPhones do not let a page unmute a player afterwards, so a mute would leave the song silent there. iPhones also ignore volume, so an ad can still be heard on an iPhone. */
 let gate=false,g=0,last=null,wt=0;
 function ok(){return p&&R[p._l]}
-function apply(){if(!ok())return;p.setVolume(Math.round(vol*g*100));(muted||!gate)?p.mute():p.unMute()}
+function apply(){if(!ok())return;p.setVolume(Math.round(vol*g*100));muted?p.mute():p.unMute()}
 function open(){if(gate)return;gate=true;clearInterval(wt);const f=setInterval(()=>{g=Math.min(1,g+.1);apply();if(g>=1)clearInterval(f)},120)}
 function watch(){if(wt||gate)return;wt=setInterval(()=>{if(!ok())return;let s=-1,t=0;try{s=p.getPlayerState();t=p.getCurrentTime()||0}catch(e){return}
  if(s===1&&last!==null&&t>last+.1&&t<last+3&&t>=S-1)open();last=s===1?t:null},250)}
@@ -684,7 +685,7 @@ _pick:pick,get picked(){return picked},get live(){return gate&&!muted}};
 window.onYouTubeIframeAPIReady=function(){['en','gu'].forEach(l=>{if(picked)return;const w=document.createElement('div');w.id='ytw-'+l;w.className='ytw';w.setAttribute('aria-hidden','true');
  w.innerHTML='<div id="yt-'+l+'"></div>';document.body.appendChild(w);
  const pl=new YT.Player('yt-'+l,{width:200,height:200,videoId:ID,playerVars:{autoplay:0,controls:0,start:S,playsinline:1,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
-  onReady(){R[l]=1;if(!picked){pl.setVolume(0);pl.mute()}if(picked&&p===pl&&want){apply();pl.playVideo()}window._ytPlace&&window._ytPlace()},
+  onReady(){R[l]=1;if(!picked)pl.setVolume(0);if(picked&&p===pl&&want){apply();pl.playVideo()}window._ytPlace&&window._ytPlace()},
   onStateChange(e){if(e.data===0){pl.seekTo(S,true);pl.playVideo()}if((e.data===1||e.data===3)&&!picked&&window._ytTap)window._ytTap(l)}}});pl._l=l;P[l]=pl})};
 const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
 return o})();
