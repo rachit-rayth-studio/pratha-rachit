@@ -1052,5 +1052,7 @@ html[lang=gu] .info .cal .mo,html[lang=gu] .info .cal .dw,html[lang=gu] .pg .day
   o.textContent='AUDIT '+(document.documentElement.lang)+' stage '+Math.round(S.width)+'x'+Math.round(S.height)+' issues '+lines.length+'\n'+lines.join('\n')};
  window._audit=run;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{setTimeout(run,2500);setInterval(run,3000)});})();
 </script>
+<style>/* 21 Dec: "Ganesh Ji ki Sthapna" is the longest name in the calendar list; a touch smaller so it never meets its time */
+#cal a span{font-size:4.7cqw}#cal a{gap:3.4cqw}</style>
 </body>
 </html>
