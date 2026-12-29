@@ -940,7 +940,7 @@ document.documentElement.classList.add('js');
   if(kind==='after'){const n=[...e.childNodes].find(x=>x.nodeType===3);if(n)n.textContent=v;return}
   if(kind==='node'){const n=[...e.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent=v;return}
   if(kind==='venue'){if(!e.querySelector('small')&&e.textContent.trim()===en)e.textContent=v;return}
-  if(kind==='sun'||kind==='mon'||kind==='sat'){if(e.dataset.en===en||(!e.dataset.en&&e.textContent.trim()===en)){e.dataset.en=en;e.textContent=v}return}
+  if(kind==='sun'||kind==='mon'||kind==='tue'||kind==='sat'){if(e.dataset.en===en||(!e.dataset.en&&e.textContent.trim()===en)){e.dataset.en=en;e.textContent=v}return}
   e.textContent=v};
  const ORIG=new Map();
  window.setLang=k=>{window.LANG=k;document.documentElement.lang=k==='gu'?'gu':'en';
